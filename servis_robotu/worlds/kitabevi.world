@@ -1,0 +1,74 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="default">
+
+    <include>
+      <uri>model://aws_robomaker_retail_bookstore_world</uri>
+    </include>
+
+    <model name="qr_info_desk">
+      <static>true</static>
+      <pose>-6.60 -2.77 0.23 0 0 3.14</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.05 0.4 0.4</size></box></geometry>
+          <material>
+            <texture>
+              <size>0.4 0.4</size>
+              <diffuse>file:///home/nisa/nisa_ws/src/servis_robotu/worlds/info_desk.png</diffuse>
+            </texture>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="qr_science">
+      <static>true</static>
+      <pose>5.20 -5.17 0.23 0 0 1.57</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.05 0.4 0.4</size></box></geometry>
+          <material>
+            <texture>
+              <size>0.4 0.4</size>
+              <diffuse>file:///home/nisa/nisa_ws/src/servis_robotu/worlds/science.png</diffuse>
+            </texture>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="qr_novel">
+      <static>true</static>
+      <pose>-4.90 5.17 0.23 0 0 -1.57</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.05 0.4 0.4</size></box></geometry>
+          <material>
+            <texture>
+              <size>0.4 0.4</size>
+              <diffuse>file:///home/nisa/nisa_ws/src/servis_robotu/worlds/novel.png</diffuse>
+            </texture>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="qr_checkout">
+      <static>true</static>
+      <pose>4.0 3.5 0.23 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>0.05 0.4 0.4</size></box></geometry>
+          <material>
+            <texture>
+              <size>0.4 0.4</size>
+              <diffuse>file:///home/nisa/nisa_ws/src/servis_robotu/worlds/checkout.png</diffuse>
+            </texture>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>

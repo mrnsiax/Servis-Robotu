@@ -1,0 +1,21 @@
+locations:
+  - INFORMATION_DESK
+  - SCIENCE_SECTION
+  - CHECKOUT_AREA
+  - NOVEL_SECTION
+
+INFORMATION_DESK:
+  goal: {x: -5.20, y: -2.50, yaw: 3.14}
+  qr_expected: "LOCATION=INFORMATION_DESK"
+
+SCIENCE_SECTION:
+  goal: {x: 3.60, y: -3.40, yaw: -1.05}
+  qr_expected: "LOCATION=SCIENCE_SECTION"
+
+CHECKOUT_AREA:
+  goal: {x: 3.00, y: 2.00, yaw: 0.0}  # Robot panelin yarım metre gerisinde duracak
+  qr_expected: "LOCATION=CHECKOUT_AREA"
+
+NOVEL_SECTION:
+  goal: {x: -3.50, y: 2.20, yaw: -1.57}
+  qr_expected: "LOCATION=NOVEL_SECTION"

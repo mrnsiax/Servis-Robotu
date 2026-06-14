@@ -1,0 +1,24 @@
+<launch>
+  <arg name="model" default="waffle"/>
+  <arg name="x_pos" default="-5.0"/>
+  <arg name="y_pos" default="-2.5"/>
+  <arg name="z_pos" default="0.0"/>
+
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(find aws_robomaker_bookstore_world)/worlds/bookstore.world"/>
+    <arg name="paused" value="false"/>
+    <arg name="use_sim_time" value="true"/>
+    <arg name="gui" value="true"/>
+    <arg name="headless" value="false"/>
+    <arg name="debug" value="false"/>
+  </include>
+
+  <param name="robot_description" command="$(find xacro)/xacro --inorder $(find turtlebot3_description)/urdf/turtlebot3_$(arg model).urdf.xacro" />
+
+  <node pkg="gazebo_ros" type="spawn_model" name="spawn_urdf" args="-urdf -model turtlebot3_$(arg model) -x $(arg x_pos) -y $(arg y_pos) -z $(arg z_pos) -param robot_description" />
+  <env name="GAZEBO_MODEL_PATH" value="$(optenv GAZEBO_MODEL_PATH):/home/nisa/nisa_ws/src/servis_robotu/worlds"/>
+<node name="spawn_ozel_qr_info" pkg="gazebo_ros" type="spawn_model" args="-sdf -file /home/nisa/nisa_ws/src/servis_robotu/worlds/qr_info_desk/model.sdf -model ozel_panel_info -x -5.80 -y -2.50 -z 0.13 -Y 3.14" />
+  <node name="spawn_ozel_qr_science" pkg="gazebo_ros" type="spawn_model" args="-sdf -file /home/nisa/nisa_ws/src/servis_robotu/worlds/qr_science/model.sdf -model ozel_panel_science -x 4.20 -y -4.00 -z 0.13 -Y -1.05" />
+  <node name="spawn_ozel_qr_checkout" pkg="gazebo_ros" type="spawn_model" args="-sdf -file /home/nisa/nisa_ws/src/servis_robotu/worlds/qr_checkout/model.sdf -model ozel_panel_checkout -x 3.50 -y 2.00 -z 0.13 -Y 0.0" />
+  <node name="spawn_ozel_qr_novel" pkg="gazebo_ros" type="spawn_model" args="-sdf -file /home/nisa/nisa_ws/src/servis_robotu/worlds/qr_novel/model.sdf -model ozel_panel_novel -x -3.50 -y 1.50 -z 0.13 -Y -1.57" />
+</launch>
